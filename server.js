@@ -11,7 +11,22 @@ const app=express();
 const production=process.env.NODE_ENV==='production';
 if(!process.env.DATABASE_URL)throw Error('DATABASE_URL is required');
 if(production&&!process.env.APP_ORIGIN)throw Error('APP_ORIGIN is required in production');
-const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_SSL==='true'?{rejectUnauthorized:true}:undefined,max:8,connectionTimeoutMillis:10000});
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_SSL === 'true'
+    ? {
+        ca: fs.readFileSync(
+          path.join(__dirname, 'prod-ca-2021.crt'),
+          'utf8'
+        ),
+        rejectUnauthorized: true
+      }
+    : undefined,
+  max: 8,
+  connectionTimeoutMillis: 10000
+});
+
 app.set('trust proxy',1);
 app.disable('x-powered-by');
 app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'","'unsafe-inline'"],imgSrc:["'self'","data:"],connectSrc:["'self'"],objectSrc:["'none'"],frameAncestors:["'none'"]}}}));
