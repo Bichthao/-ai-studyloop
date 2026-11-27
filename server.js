@@ -324,6 +324,12 @@ function serveStatic(req,res,url){
 }
 const server=http.createServer(async(req,res)=>{try{
   const url=new URL(req.url,`http://${req.headers.host||'localhost'}`);
+  // Render Health Check: respond successfully before static/API routing.
+  if ((req.method === 'GET' || req.method === 'HEAD') &&
+      (url.pathname === '/healthz' || url.pathname === '/api/health')) {
+    res.writeHead(200, {'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'});
+    return res.end(req.method === 'HEAD' ? '' : 'ok');
+  }
   if(req.method!=='GET'&&req.method!=='HEAD'){
     const origin=req.headers.origin;
     if(origin){try{const o=new URL(origin);if(o.host!==(req.headers.host||''))return error(res,403,'Origin không hợp lệ.');}catch{return error(res,403,'Origin không hợp lệ.');}}
