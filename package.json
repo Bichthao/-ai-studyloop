@@ -1,1 +1,12 @@
-{"name":"ai-studyloop-production","version":"2.0.0","private":true,"type":"commonjs","engines":{"node":">=22"},"scripts":{"start":"node server.js","check":"node --check server.js && node --check public/app.js"},"dependencies":{"dotenv":"^16.6.1","express":"^4.21.2","express-rate-limit":"^7.5.0","helmet":"^8.0.0","pg":"^8.13.3"}}
+{
+  "name": "ai-studyloop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI StudyLoop — Nursing student assessment, personalized study plans, and instructor review",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node smoke-test.js"
+  },
+  "license": "UNLICENSED"
+}
